@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="CELT Educational Consultancy Centre">
+  <circle cx="100" cy="100" r="98" fill="#0C2340"/>
+  <circle cx="100" cy="100" r="90" fill="none" stroke="#F7F4EA" stroke-width="1.4" opacity="0.85"/>
+  <defs>
+    <path id="celtArcTop" d="M34,104 a66,66 0 1,1 132,0"/>
+    <path id="celtArcBot" d="M46,112 a54,54 0 1,0 108,0"/>
+  </defs>
+  <text fill="#F7F4EA" font-family="Georgia, 'Times New Roman', serif" font-size="11" letter-spacing="0.4">
+    <textPath href="#celtArcTop" startOffset="50%" text-anchor="middle">Education you can believe in!</textPath>
+  </text>
+  <text fill="#F5C518" font-family="Georgia, 'Times New Roman', serif" font-size="6.2" letter-spacing="1.4">
+    <textPath href="#celtArcBot" startOffset="50%" text-anchor="middle">EDUCATIONAL CONSULTANCY CENTRE</textPath>
+  </text>
+  <g transform="translate(100 96)">
+    <path d="M-34 18 h68 v8 h-68z" fill="#12315C"/>
+    <path d="M-30 16 0 -2 30 16 v6 H-30z" fill="#F7F4EA"/>
+    <path d="M0 -2 30 16 H0z" fill="#D9E4F2"/>
+    <path d="M-8 18c2-16 6-26 8-34 2 8 6 18 8 34z" fill="#F15A22"/>
+    <circle cx="0" cy="-24" r="7" fill="#F5C518"/>
+    <path d="M-18 4c8-10 12-10 18 0" fill="none" stroke="#149A96" stroke-width="4" stroke-linecap="round"/>
+    <path d="M18 4c-8-10-12-10-18 0" fill="none" stroke="#2F6BFF" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-6 20 h12 v10 h-12z" fill="#149A96"/>
+  </g>
+  <text x="100" y="148" text-anchor="middle" fill="#F7F4EA" font-family="Georgia, 'Times New Roman', serif" font-size="22" font-weight="700" letter-spacing="1.5">CELT</text>
+</svg>
