@@ -189,11 +189,43 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .contact-list{display:grid;gap:12px}
 .contact-list a,.contact-list div{display:flex;gap:14px;align-items:center;padding:14px 18px;border-radius:16px;background:rgba(0,0,0,.2);border:1px solid var(--line);font-size:.92rem}
 .contact-list span{font-size:1.15rem}
-footer{padding:50px 0 40px;color:var(--muted);font-size:.86rem;border-top:1px solid var(--line);margin-top:100px}
-.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
-.socials{display:flex;gap:10px}
-.socials a{padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:.8rem}
-.socials a:hover{border-color:var(--orange);color:#fff}
+footer.site-footer{margin-top:0;padding:0;border-top:1px solid var(--line);background:linear-gradient(180deg,rgba(13,11,51,.55),rgba(7,6,28,.95));color:var(--muted);font-size:.92rem}
+.sf-main{display:grid;grid-template-columns:1.35fr .85fr .9fr 1.15fr;gap:48px 36px;padding:72px 0 48px}
+.sf-brand{max-width:360px}
+.sf-logo{display:flex;align-items:center;gap:16px;color:#fff;text-decoration:none}
+.sf-logo img{width:86px;height:86px;object-fit:contain;border-radius:22px;background:#fff;padding:6px;box-shadow:0 0 0 2px rgba(246,162,26,.55),0 12px 30px -10px rgba(0,0,0,.55)}
+.sf-logo b{display:block;font-family:Sora;font-size:1.05rem;line-height:1.25;color:#fff}
+.sf-logo small{display:block;margin-top:4px;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sf-tag{margin:18px 0 10px;font-family:Sora;font-weight:700;font-size:1.05rem;background:linear-gradient(100deg,var(--orange-2),var(--orange) 45%,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sf-about{margin:0 0 22px;color:#c9c8e8;line-height:1.65}
+.sf-socials{display:flex;flex-wrap:wrap;gap:10px}
+.sf-socials a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--orange-2);background:rgba(255,255,255,.05);border:1px solid rgba(246,162,26,.4);transition:transform .2s,background .2s,color .2s,border-color .2s}
+.sf-socials a svg{width:18px;height:18px;display:block}
+.sf-socials a:hover{transform:translateY(-2px);background:var(--orange);color:#1b1300;border-color:var(--orange)}
+.sf-col h3{font-family:Sora;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--orange-2);margin:8px 0 18px}
+.sf-col ul{list-style:none;display:grid;gap:10px}
+.sf-col a{color:#d9d8f5;transition:color .2s}
+.sf-col a:hover{color:#fff}
+.sf-contact{list-style:none;display:grid;gap:14px}
+.sf-contact li{display:grid;grid-template-columns:20px 1fr;gap:12px;align-items:start;color:#d9d8f5}
+.sf-contact svg{width:18px;height:18px;margin-top:3px;color:var(--orange-2)}
+.sf-contact a{color:#d9d8f5}
+.sf-contact a:hover{color:#fff}
+.sf-contact .hours{color:#c9c8e8;line-height:1.55}
+.sf-bar{border-top:1px solid var(--line);padding:22px 0 28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:.84rem}
+.sf-bar a{color:#d9d8f5}
+.sf-bar a:hover{color:#fff}
+@media (max-width:1100px){
+  .sf-main{grid-template-columns:1fr 1fr;gap:40px 32px;padding:60px 0 40px}
+}
+@media (max-width:860px){
+  .sf-main{grid-template-columns:1fr 1fr;padding:52px 0 36px}
+}
+@media (max-width:560px){
+  .sf-main{grid-template-columns:1fr;gap:34px;padding:44px 0 28px}
+  .sf-logo img{width:72px;height:72px;border-radius:18px}
+  .sf-bar{justify-content:center;text-align:center}
+}
 
 
 /* what happens next */
@@ -521,23 +553,102 @@ footer{padding:50px 0 40px;color:var(--muted);font-size:.86rem;border-top:1px so
       <div class="contact-list">
         <a href="tel:+96560424582"><span>📞</span>+965 6042 4582</a>
         <a href="mailto:info@ccc-edu.org"><span>✉️</span>info@ccc-edu.org</a>
-        <div><span>📍</span>Office 508, Floor 5, Al-Rehab Complex, Tunisia St, Hawally</div>
+        <a href="https://www.google.com/maps?q=CELT%20Educational%20Consultancy%20Center" target="_blank" rel="noopener"><span>📍</span>Office 508, Floor 5, Al-Rehab Complex, Tunisia St, Hawally</a>
         <div><span>🕑</span>Sat–Wed 12–8 PM · Thu 12–5 PM · Fri closed</div>
         <a href="https://ccc-edu.org" target="_blank" rel="noopener"><span>🌐</span>Visit the main website: ccc-edu.org</a>
       </div>
     </div>
   </div>
-  <footer>
-    <div class="wrap foot">
-      <a href="#top" class="brand"><img src="data:image/png;base64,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" alt="CELT logo" style="width:38px;height:38px"><div><b>CELT Educational Consultancy Centre</b><small>Since 2007 · Kuwait</small></div></a>
-      <div class="socials">
-        <a href="https://www.instagram.com/ccc_kw/" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://ccc-edu.org" target="_blank" rel="noopener">ccc-edu.org</a>
-      </div>
-      <div>© <span id="yr"></span> CELT. All rights reserved.</div>
-    </div>
-  </footer>
 </section>
+
+<footer class="site-footer" id="site-footer">
+  <div class="wrap">
+    <div class="sf-main">
+      <div class="sf-brand">
+        <a href="#top" class="sf-logo">
+          <img src="celt-logo.webp" width="86" height="86" alt="CELT Educational Consultancy Centre">
+          <span><b>CELT Educational Consultancy Centre</b><small>Hawally, Kuwait · Since 2007</small></span>
+        </a>
+        <p class="sf-tag">Education you can believe in!</p>
+        <p class="sf-about">Study abroad and distance-learning advisory for students and professionals in Kuwait and the GCC. Honest guidance, from first question to enrolment.</p>
+        <div class="sf-socials">
+          <a href="https://www.instagram.com/celt.q8" target="_blank" rel="noopener" aria-label="CELT on Instagram, @celt.q8">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm10.5 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/ccc_kw/" target="_blank" rel="noopener" aria-label="CELT on Instagram, @ccc_kw">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm10.5 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>
+          </a>
+          <a href="https://www.facebook.com/creatorskw" target="_blank" rel="noopener" aria-label="CELT on Facebook, @creatorskw">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V5h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h2.6L16 11h-3V9c0-.6.4-1 1-1z"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@celtq8" target="_blank" rel="noopener" aria-label="CELT on YouTube, @celtq8">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 12.2s0-3.3-.4-4.7c-.2-.9-.9-1.6-1.8-1.8C19.2 5.3 12 5.3 12 5.3s-7.2 0-8.8.4c-.9.2-1.6.9-1.8 1.8C1 8.9 1 12.2 1 12.2s0 3.3.4 4.7c.2.9.9 1.6 1.8 1.8 1.6.4 8.8.4 8.8.4s7.2 0 8.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.4.4-4.7.4-4.7zM9.8 15.5V8.9l6.2 3.3-6.2 3.3z"/></svg>
+          </a>
+          <a href="https://www.tiktok.com/@celt.q8" target="_blank" rel="noopener" aria-label="CELT on TikTok, @celt.q8">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.2 3c.3 2.4 1.7 4.1 4 4.5v2.8c-1.3 0-2.5-.4-3.6-1.1v6.3c0 3.3-2.6 5.9-5.9 5.9S2.8 18.8 2.8 15.5 5.4 9.6 8.7 9.6c.3 0 .6 0 .9.1v2.9c-.3-.1-.6-.2-.9-.2-1.7 0-3 1.4-3 3.1s1.4 3.1 3 3.1 3-1.4 3-3.1V3h2.5z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/company/celt-educational-consultancy-centre" target="_blank" rel="noopener" aria-label="CELT on LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.5 9H3.7v11.2h2.8V9zM5.1 3.8C4 3.8 3.2 4.6 3.2 5.7s.8 1.9 1.9 1.9 1.9-.8 1.9-1.9-.8-1.9-1.9-1.9zM20.3 12.4c0-2.6-1.4-4.3-3.9-4.3-1.8 0-2.6 1-3.1 1.7V9H10.5c0 1.6 0 11.2 0 11.2h2.8v-6.3c.1-.8.6-1.7 1.7-1.7 1.1 0 1.6.8 1.6 1.7v6.3h2.8c.1-6.2.9-6.9.9-8.8z"/></svg>
+          </a>
+          <a href="https://wa.me/96560424582" target="_blank" rel="noopener" aria-label="WhatsApp CELT on +965 6042 4582">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.11 4.87A10.83 10.83 0 0 0 12.05 2C6.13 2 1.3 6.83 1.3 12.76c0 1.9.5 3.76 1.45 5.4L1 22l3.96-1.7a10.8 10.8 0 0 0 7.09 2.34h.01c5.92 0 10.75-4.83 10.75-10.76 0-2.88-1.12-5.58-3.7-7.01zM12.06 20.1h-.01a8.97 8.97 0 0 1-4.57-1.25l-.33-.2-2.95.8.8-2.88-.21-.34a8.98 8.98 0 0 1-1.38-4.8c0-4.96 4.04-9 9-9 2.4 0 4.66.94 6.36 2.64a8.96 8.96 0 0 1 2.63 6.37c0 4.96-4.04 9-8.99 9zm4.93-6.73c-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.62.14-.18.27-.71.88-.87 1.06-.16.18-.32.2-.59.07-.27-.14-1.14-.42-2.17-1.34a8.1 8.1 0 0 1-1.5-1.86c-.16-.27-.02-.41.12-.55.12-.12.27-.32.41-.48.13-.16.18-.27.27-.45.09-.18.04-.34-.02-.48-.07-.14-.62-1.49-.85-2.04-.22-.53-.45-.46-.62-.47h-.53c-.18 0-.47.07-.72.34-.25.27-.95.93-.95 2.27s.98 2.64 1.11 2.82c.14.18 1.92 2.93 4.66 4.11 2.73 1.18 2.73.79 3.22.74.49-.05 1.59-.65 1.81-1.27.22-.62.22-1.16.16-1.27-.06-.11-.25-.18-.52-.32z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="sf-col">
+        <h3>Quick links</h3>
+        <ul>
+          <li><a href="#programmes">Programmes</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#journey">How it works</a></li>
+          <li><a href="#advisor">Advisor</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="https://ccc-edu.org" target="_blank" rel="noopener">Official website, ccc-edu.org ↗</a></li>
+        </ul>
+      </div>
+      <div class="sf-col">
+        <h3>Programmes</h3>
+        <ul>
+          <li><a href="#programmes">Bachelor's degrees</a></li>
+          <li><a href="#programmes">Master's degrees</a></li>
+          <li><a href="#programmes">Diplomas</a></li>
+          <li><a href="#programmes">Foundation</a></li>
+          <li><a href="#advisor">Talk to an advisor</a></li>
+        </ul>
+      </div>
+      <div class="sf-col">
+        <h3>Contact</h3>
+        <ul class="sf-contact">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.2 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.8 21 3 13.2 3 3.7c0-.6.4-1 1-1H8.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1l-2.2 2.2z"/></svg>
+            <span><a href="tel:+96560424582">+965 6042 4582</a></span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2.8A9.2 9.2 0 0 0 3.3 15.1L2 22l7.1-1.3A9.2 9.2 0 1 0 12.04 2.8z"/></svg>
+            <span><a href="https://wa.me/96560424582" target="_blank" rel="noopener">WhatsApp +965 6042 4582</a></span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 6.8A2.8 2.8 0 0 1 5.8 4h12.4A2.8 2.8 0 0 1 21 6.8v10.4a2.8 2.8 0 0 1-2.8 2.8H5.8A2.8 2.8 0 0 1 3 17.2V6.8zm2.2-.8 6.8 4.6L18.8 6H5.2zm13.6 1.7-6.5 4.4c-.4.3-1 .3-1.4 0L4.4 7.7v9.5c0 .6.5 1 1 1h13.2c.6 0 1.1-.4 1.1-1V7.7z"/></svg>
+            <span><a href="mailto:info@ccc-edu.org">info@ccc-edu.org</a></span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 1 7 7c0 5.25-7 13-7 13S5 14.25 5 9a7 7 0 0 1 7-7zm0 4.5A2.5 2.5 0 1 0 12 11a2.5 2.5 0 0 0 0-4.5z"/></svg>
+            <span><a href="https://www.google.com/maps?q=CELT%20Educational%20Consultancy%20Center" target="_blank" rel="noopener">Floor 5, Office 508, Al-Rehab Complex, Tunisia Street, Hawally, Kuwait</a></span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm1 5h-2v6l5 3 .9-1.6-3.9-2.3V7z"/></svg>
+            <span class="hours">Sat–Wed 12:00 PM – 8:00 PM<br>Thursday 12:00 PM – 5:00 PM<br>Friday closed</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="sf-bar">
+      <div>© <span id="yr"></span> CELT Educational Consultancy Centre. All rights reserved.</div>
+      <a href="https://ccc-edu.org" target="_blank" rel="noopener">Visit ccc-edu.org</a>
+    </div>
+  </div>
+</footer>
+
 
 <!-- ===== ADVISOR WIDGET ===== -->
 <div class="teaser" id="teaser"><b>CELT Advisor:</b> Hi 👋 Not sure which programme fits you? I can help in 2 minutes.</div>
