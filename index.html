@@ -328,6 +328,72 @@ footer.site-footer{margin-top:0;padding:0;border-top:1px solid var(--line);backg
   .orbit-ring.r1{width:380px;height:380px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* ===== Success Stories + Insights (added) ===== */
+.ss-sub{display:flex;align-items:center;gap:14px;margin:8px 0 22px}
+.ss-sub h3{font-family:Sora;font-size:clamp(1.25rem,2.2vw,1.6rem);color:#fff}
+.ss-sub::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(246,162,26,.55),transparent)}
+.ss-quotes{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:64px}
+.ss-quote{position:relative;padding:30px 24px 24px;border-radius:24px;background:linear-gradient(160deg,rgba(58,56,160,.38),rgba(13,11,51,.75));border:1px solid var(--line);box-shadow:0 24px 60px -30px rgba(0,0,0,.8);display:flex;flex-direction:column;gap:18px}
+.ss-quote::before{content:"\201C";position:absolute;top:6px;left:18px;font-family:Sora;font-size:4rem;line-height:1;color:var(--orange);opacity:.55}
+.ss-quote blockquote{margin:22px 0 0;color:#e3e2f7;font-size:.95rem;line-height:1.7;flex:1}
+.ss-quote figcaption{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.ss-quote .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:Sora;font-weight:700;color:#1b1300;background:linear-gradient(135deg,var(--orange-2),var(--orange));flex-shrink:0}
+.ss-quote figcaption b{display:block;color:#fff;font-size:.95rem}
+.ss-quote figcaption small{color:var(--muted);font-size:.74rem}
+.ss-gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:210px;gap:16px}
+.ss-card{position:relative;margin:0;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--navy-deep);cursor:zoom-in;padding:0;display:block;width:100%;text-align:left;color:#fff}
+.ss-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.ss-card:hover img,.ss-card:focus-visible img{transform:scale(1.05)}
+.ss-card:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.ss-card figcaption,.ss-card .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(7,6,28,.92));font-size:.84rem;line-height:1.45;color:#fff}
+.ss-card .cap b{display:block;font-family:Sora;font-size:.92rem;margin-bottom:2px}
+.ss-card .cap small{color:#cfcdf0;font-size:.76rem}
+.ss-card.wide{grid-column:span 2}
+.ss-card.tall{grid-row:span 2}
+.ss-card.big{grid-column:span 2;grid-row:span 2}
+.ss-note{margin-top:18px;color:var(--muted);font-size:.82rem;text-align:center}
+.ss-lightbox{position:fixed;inset:0;z-index:200;background:rgba(4,3,18,.92);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:24px}
+.ss-lightbox.open{display:flex}
+.ss-lightbox figure{margin:0;max-width:min(1100px,94vw);max-height:92vh;display:flex;flex-direction:column;align-items:center;gap:12px}
+.ss-lightbox img{max-width:100%;max-height:78vh;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.7)}
+.ss-lightbox figcaption{color:#e3e2f7;font-size:.92rem;text-align:center}
+.ss-lightbox button{position:absolute;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:1.4rem;display:grid;place-items:center;cursor:pointer}
+.ss-lightbox button:hover{background:var(--orange);color:#1b1300}
+.ss-lightbox .lb-close{top:18px;right:18px}
+.ss-lightbox .lb-prev{left:18px;top:50%;transform:translateY(-50%)}
+.ss-lightbox .lb-next{right:18px;top:50%;transform:translateY(-50%)}
+.ins-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.ins{padding:30px 24px;border-radius:24px;background:linear-gradient(160deg,rgba(58,56,160,.34),rgba(13,11,51,.78));border:1px solid var(--line);position:relative;overflow:hidden}
+.ins::after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-70px;top:-80px;background:var(--orange);filter:blur(70px);opacity:.22}
+.ins .n{font-family:Sora;font-weight:800;font-size:clamp(2.2rem,3.6vw,3rem);line-height:1;color:#fff}
+.ins .n em{font-style:normal;color:var(--orange)}
+.ins b{display:block;margin-top:12px;color:#fff;font-family:Sora;font-size:1rem}
+.ins p{margin-top:6px;color:var(--muted);font-size:.88rem;line-height:1.55}
+.ins-points{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.ins-point{padding:22px;border-radius:20px;background:var(--glass,rgba(255,255,255,.04));border:1px solid var(--line)}
+.ins-point b{display:block;color:#fff;font-family:Sora;margin-bottom:6px}
+.ins-point p{color:var(--muted);font-size:.9rem;line-height:1.6}
+@media (max-width:1100px){
+  .ss-quotes{grid-template-columns:repeat(2,1fr)}
+  .ss-gallery{grid-template-columns:repeat(3,1fr);grid-auto-rows:200px}
+  .ins-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  .ss-gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:190px}
+  .ins-points{grid-template-columns:1fr}
+  .ss-lightbox .lb-prev{left:8px}.ss-lightbox .lb-next{right:8px}
+}
+@media (max-width:560px){
+  .ss-quotes{grid-template-columns:1fr}
+  .ss-gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;gap:10px}
+  .ss-card{border-radius:16px}
+  .ss-card .cap{padding:28px 10px 10px;font-size:.74rem}
+  .ss-card .cap b{font-size:.8rem}
+  .ss-card .cap small{display:none}
+  .ins-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .ins{padding:22px 16px}
+}
 </style>
 </head>
 <body>
@@ -345,6 +411,7 @@ footer.site-footer{margin-top:0;padding:0;border-top:1px solid var(--line);backg
     <a href="#services">Services</a>
     <a href="#journey">How it works</a>
     <a href="#advisor">Advisor</a>
+    <a href="#success">Success Stories</a>
     <a href="#contact">Contact</a>
   </div>
   <button class="btn btn-primary" data-open-advisor><i class="live-dot"></i><span class="t">Talk to an advisor</span></button>
@@ -527,6 +594,118 @@ footer.site-footer{margin-top:0;padding:0;border-top:1px solid var(--line);backg
   </div>
 </section>
 
+<!-- SUCCESS STORIES -->
+<section class="sec" id="success" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head center rv" style="text-align:center">
+      <span class="eyebrow">Success stories</span>
+      <h2>Real students. Real milestones.<br><span class="grad">Success stories from the CELT journey.</span></h2>
+      <p>Hear directly from our students as they share how CELT’s Study Abroad and Distance Learning Education services have transformed their academic and professional journeys. Their success stories reflect our dedication to providing quality education and personalized support at every stage.</p>
+    </div>
+    <div class="ss-sub rv"><h3>What our students have to say</h3></div>
+    <div class="ss-quotes">
+      <figure class="ss-quote rv">
+        <blockquote>CELT made my global academic dreams a reality! The personalized guidance and support I received not only helped me excel in my studies but also prepared me to stand out in the competitive global market. Thank you, CELT, for being the catalyst to my success!</blockquote>
+        <figcaption><span class="av">UF</span><span><b>Usama Fayyaz</b><small>Student testimonial · ccc-edu.org</small></span></figcaption>
+      </figure>
+      <figure class="ss-quote rv">
+        <blockquote>CELT is not just an educational Institute; it's a lifeline for ambitious students. The guidance I received in Kuwait was invaluable, paving the way for academic excellence and global success. Grateful for the opportunities they unlocked for me!</blockquote>
+        <figcaption><span class="av">IZ</span><span><b>Iqra Zia</b><small>Student testimonial · ccc-edu.org</small></span></figcaption>
+      </figure>
+      <figure class="ss-quote rv">
+        <blockquote>CELT is more than just consultants; they are mentors who understand the pulse of the global education scene. With their support, I gained the skills and knowledge needed to thrive on the international stage. Proud to be a CELT success story!</blockquote>
+        <figcaption><span class="av">MM</span><span><b>Muhammad Muneeb</b><small>Student testimonial · ccc-edu.org</small></span></figcaption>
+      </figure>
+      <figure class="ss-quote rv">
+        <blockquote>Choosing CELT was a game-changer for me. Their dedicated Teachers in Kuwait provided insightful advice and unwavering support, turning my educational journey into a seamless experience. I am now confidently navigating the global landscape, all thanks to CELT!</blockquote>
+        <figcaption><span class="av">FI</span><span><b>Fatima Illyas</b><small>Student testimonial · ccc-edu.org</small></span></figcaption>
+      </figure>
+    </div>
+    <div class="ss-sub rv"><h3>Moments from the CELT journey</h3></div>
+    <div class="ss-gallery rv" id="ssGallery">
+      <button type="button" class="ss-card tall" data-full="gallery/story-01.webp" data-cap="Certificate of Attendance · General Health Safety and Environment Workshop, 30-03-2026" aria-label="View photo: Certificate of Attendance — General Health Safety and Environment Workshop, 30-03-2026">
+        <img src="gallery/story-01-sm.webp" alt="Certificate of Attendance — General Health Safety and Environment Workshop, 30-03-2026" loading="lazy" decoding="async">
+        <span class="cap"><b>Certificate of Attendance</b><small>General Health Safety and Environment Workshop, 30-03-2026</small></span>
+      </button>
+      <button type="button" class="ss-card" data-full="gallery/story-02.webp" data-cap="Certificate of Attendance · General Health Safety and Environment Workshop, 30-03-2026" aria-label="View photo: Certificate of Attendance — General Health Safety and Environment Workshop, 30-03-2026">
+        <img src="gallery/story-02-sm.webp" alt="Certificate of Attendance — General Health Safety and Environment Workshop, 30-03-2026" loading="lazy" decoding="async">
+        <span class="cap"><b>Certificate of Attendance</b><small>General Health Safety and Environment Workshop, 30-03-2026</small></span>
+      </button>
+      <button type="button" class="ss-card" data-full="gallery/story-03.webp" data-cap="Certificate of Attendance · General Health Safety and Environment Workshop, 30-03-2026" aria-label="View photo: Certificate of Attendance — General Health Safety and Environment Workshop, 30-03-2026">
+        <img src="gallery/story-03-sm.webp" alt="Certificate of Attendance — General Health Safety and Environment Workshop, 30-03-2026" loading="lazy" decoding="async">
+        <span class="cap"><b>Certificate of Attendance</b><small>General Health Safety and Environment Workshop, 30-03-2026</small></span>
+      </button>
+      <button type="button" class="ss-card" data-full="gallery/story-04.webp" data-cap="Certificate of Attendance · General Health Safety and Environment Workshop, 30-03-2026" aria-label="View photo: Certificate of Attendance — General Health Safety and Environment Workshop, 30-03-2026">
+        <img src="gallery/story-04-sm.webp" alt="Certificate of Attendance — General Health Safety and Environment Workshop, 30-03-2026" loading="lazy" decoding="async">
+        <span class="cap"><b>Certificate of Attendance</b><small>General Health Safety and Environment Workshop, 30-03-2026</small></span>
+      </button>
+      <button type="button" class="ss-card" data-full="gallery/story-05.webp" data-cap="CELT Educational Consultancy Centre · Distance Learning | Study Abroad Consultants" aria-label="View photo: CELT Educational Consultancy Centre — Distance Learning | Study Abroad Consultants">
+        <img src="gallery/story-05-sm.webp" alt="CELT Educational Consultancy Centre — Distance Learning | Study Abroad Consultants" loading="lazy" decoding="async">
+        <span class="cap"><b>CELT Educational Consultancy Centre</b><small>Distance Learning | Study Abroad Consultants</small></span>
+      </button>
+      <button type="button" class="ss-card" data-full="gallery/story-06.webp" data-cap="CELT Educational Consultancy Centre · Distance Learning | Study Abroad Consultants" aria-label="View photo: CELT Educational Consultancy Centre — Distance Learning | Study Abroad Consultants">
+        <img src="gallery/story-06-sm.webp" alt="CELT Educational Consultancy Centre — Distance Learning | Study Abroad Consultants" loading="lazy" decoding="async">
+        <span class="cap"><b>CELT Educational Consultancy Centre</b><small>Distance Learning | Study Abroad Consultants</small></span>
+      </button>
+      <button type="button" class="ss-card big" data-full="gallery/story-07.webp" data-cap="World Kindness Day at CELT · CELT Educational Consultancy Centre" aria-label="View photo: World Kindness Day at CELT — CELT Educational Consultancy Centre">
+        <img src="gallery/story-07-sm.webp" alt="World Kindness Day at CELT — CELT Educational Consultancy Centre" loading="lazy" decoding="async">
+        <span class="cap"><b>World Kindness Day at CELT</b><small>CELT Educational Consultancy Centre</small></span>
+      </button>
+      <button type="button" class="ss-card tall" data-full="gallery/story-08.webp" data-cap="CELT at HEF 2026 · Distance Learning | Study Abroad Consultants" aria-label="View photo: CELT at HEF 2026 — Distance Learning | Study Abroad Consultants">
+        <img src="gallery/story-08-sm.webp" alt="CELT at HEF 2026 — Distance Learning | Study Abroad Consultants" loading="lazy" decoding="async">
+        <span class="cap"><b>CELT at HEF 2026</b><small>Distance Learning | Study Abroad Consultants</small></span>
+      </button>
+      <button type="button" class="ss-card tall" data-full="gallery/story-09.webp" data-cap="CELT at HEF 2026 · Distance Learning | Study Abroad Consultants" aria-label="View photo: CELT at HEF 2026 — Distance Learning | Study Abroad Consultants">
+        <img src="gallery/story-09-sm.webp" alt="CELT at HEF 2026 — Distance Learning | Study Abroad Consultants" loading="lazy" decoding="async">
+        <span class="cap"><b>CELT at HEF 2026</b><small>Distance Learning | Study Abroad Consultants</small></span>
+      </button>
+      <button type="button" class="ss-card tall" data-full="gallery/story-10.webp" data-cap="HEF 2026 · Schiller International University, Spain &amp; Germany" aria-label="View photo: HEF 2026 — Schiller International University, Spain and Germany">
+        <img src="gallery/story-10-sm.webp" alt="HEF 2026 — Schiller International University, Spain and Germany" loading="lazy" decoding="async">
+        <span class="cap"><b>HEF 2026</b><small>Schiller International University, Spain &amp; Germany</small></span>
+      </button>
+      <button type="button" class="ss-card tall" data-full="gallery/story-11.webp" data-cap="DES Pune University at HEF 2026 · Pune" aria-label="View photo: DES Pune University at HEF 2026 — Pune">
+        <img src="gallery/story-11-sm.webp" alt="DES Pune University at HEF 2026 — Pune" loading="lazy" decoding="async">
+        <span class="cap"><b>DES Pune University at HEF 2026</b><small>Pune</small></span>
+      </button>
+      <button type="button" class="ss-card tall" data-full="gallery/story-12.webp" data-cap="Education fair counselling · GEDU Global Education" aria-label="View photo: Education fair counselling — GEDU Global Education">
+        <img src="gallery/story-12-sm.webp" alt="Education fair counselling — GEDU Global Education" loading="lazy" decoding="async">
+        <span class="cap"><b>Education fair counselling</b><small>GEDU Global Education</small></span>
+      </button>
+      <button type="button" class="ss-card tall" data-full="gallery/story-13.webp" data-cap="Education fair counselling · International University, Spain &amp; Germany" aria-label="View photo: Education fair counselling — International University, Spain and Germany">
+        <img src="gallery/story-13-sm.webp" alt="Education fair counselling — International University, Spain and Germany" loading="lazy" decoding="async">
+        <span class="cap"><b>Education fair counselling</b><small>International University, Spain &amp; Germany</small></span>
+      </button>
+      <button type="button" class="ss-card tall" data-full="gallery/story-14.webp" data-cap="HEF 2026 · International University, Spain &amp; Germany" aria-label="View photo: HEF 2026 — International University, Spain and Germany">
+        <img src="gallery/story-14-sm.webp" alt="HEF 2026 — International University, Spain and Germany" loading="lazy" decoding="async">
+        <span class="cap"><b>HEF 2026</b><small>International University, Spain &amp; Germany</small></span>
+      </button>
+    </div>
+    <p class="ss-note">Tap any photo to view it larger. Captions use only the wording visible in each photo.</p>
+  </div>
+</section>
+
+<!-- INSIGHTS -->
+<section class="sec" id="insights" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head center rv" style="text-align:center">
+      <span class="eyebrow">Insights</span>
+      <h2>CELT in numbers, <span class="grad">at a glance</span></h2>
+      <p>CELT Educational Consultancy Centre, Hawally, Kuwait.</p>
+    </div>
+    <div class="ins-grid rv">
+      <div class="ins"><div class="n"><span data-count="18">0</span><em>+</em></div><b>Years of consultancy</b><p>Guiding students and professionals in Kuwait since 2007.</p></div>
+      <div class="ins"><div class="n"><span data-count="10" data-suffix="k">0</span><em>+</em></div><b>Students counselled</b><p>Personal guidance on programmes, admissions and next steps.</p></div>
+      <div class="ins"><div class="n"><span data-count="2" data-suffix="k">0</span><em>+</em></div><b>Graduates</b><p>Students who completed their studies with CELT’s support.</p></div>
+      <div class="ins"><div class="n"><span data-count="100">0</span><em>+</em></div><b>Accredited universities</b><p>Partners and destinations across the UK, Europe and online.</p></div>
+    </div>
+    <div class="ins-points rv">
+      <div class="ins-point"><b>Distance learning from Kuwait</b><p>Foundation, Bachelor’s and Master’s degree programmes through accredited universities, studied from Kuwait.</p></div>
+      <div class="ins-point"><b>Study abroad guidance</b><p>From course and university selection to visas, with support before and after departure.</p></div>
+      <div class="ins-point"><b>Your first consultation is free</b><p>Start with the CELT Advisor, then finish with a counsellor in Hawally.</p></div>
+    </div>
+  </div>
+</section>
+
 <!-- CONTACT -->
 <section class="sec" id="contact" style="padding-top:40px;padding-bottom:0">
   <div class="wrap">
@@ -603,6 +782,8 @@ footer.site-footer{margin-top:0;padding:0;border-top:1px solid var(--line);backg
           <li><a href="#services">Services</a></li>
           <li><a href="#journey">How it works</a></li>
           <li><a href="#advisor">Advisor</a></li>
+          <li><a href="#success">Success Stories</a></li>
+          <li><a href="#insights">Insights</a></li>
           <li><a href="#contact">Contact</a></li>
           <li><a href="https://ccc-edu.org" target="_blank" rel="noopener">Official website, ccc-edu.org ↗</a></li>
         </ul>
@@ -1269,5 +1450,42 @@ if (renderer) {
 </script>
 
 
+
+<!-- Success stories lightbox -->
+<div class="ss-lightbox" id="ssLightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button type="button" class="lb-close" aria-label="Close photo">✕</button>
+  <button type="button" class="lb-prev" aria-label="Previous photo">‹</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button type="button" class="lb-next" aria-label="Next photo">›</button>
+</div>
+<script>
+(() => {
+  const cards = Array.from(document.querySelectorAll('#ssGallery .ss-card'));
+  const lb = document.getElementById('ssLightbox');
+  if (!cards.length || !lb) return;
+  const img = lb.querySelector('img'), cap = lb.querySelector('figcaption');
+  let idx = 0, last = null;
+  function show(i){
+    idx = (i + cards.length) % cards.length;
+    const c = cards[idx];
+    img.src = c.dataset.full;
+    img.alt = c.querySelector('img').alt;
+    cap.textContent = c.dataset.cap.replace(/&amp;/g,'&');
+  }
+  function open(i){ last = document.activeElement; show(i); lb.hidden = false; lb.classList.add('open'); lb.querySelector('.lb-close').focus(); }
+  function close(){ lb.classList.remove('open'); lb.hidden = true; if (last) last.focus(); }
+  cards.forEach((c,i) => c.addEventListener('click', () => open(i)));
+  lb.querySelector('.lb-close').onclick = close;
+  lb.querySelector('.lb-prev').onclick = () => show(idx-1);
+  lb.querySelector('.lb-next').onclick = () => show(idx+1);
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(idx-1);
+    if (e.key === 'ArrowRight') show(idx+1);
+  });
+})();
+</script>
 </body>
 </html>
