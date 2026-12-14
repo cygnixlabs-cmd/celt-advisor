@@ -18,7 +18,7 @@
   --r:22px; --shadow:0 30px 80px -20px rgba(0,0,0,.6);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:hidden} /* keeps phones from zooming out, so the chat launcher/greeting stay on screen */
 body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--ink);color:var(--white);overflow-x:hidden;line-height:1.6;-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4{font-family:"Sora",sans-serif;line-height:1.12;letter-spacing:-.02em}
 a{color:inherit;text-decoration:none}
@@ -291,6 +291,9 @@ footer.site-footer{margin-top:0;padding:0;border-top:1px solid var(--line);backg
 .phone{cursor:pointer}
 .teaser{position:fixed;right:24px;bottom:96px;z-index:89;max-width:270px;padding:14px 16px;border-radius:18px 18px 4px 18px;background:#fff;color:#1a1940;font-size:.88rem;box-shadow:0 20px 50px -10px rgba(0,0,0,.6);opacity:0;transform:translateY(10px);transition:.4s;pointer-events:none}
 .teaser.show{opacity:1;transform:none;pointer-events:auto;cursor:pointer}
+.teaser{padding-right:40px}
+.teaser-x{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:#eeedf8;color:#1a1940;font-size:.8rem;display:grid;place-items:center;border:0;cursor:pointer}
+.teaser-x:hover{background:#dedcf2}
 .teaser b{color:var(--navy)}
 
 /* responsive */
@@ -833,7 +836,7 @@ footer.site-footer{margin-top:0;padding:0;border-top:1px solid var(--line);backg
 
 
 <!-- ===== ADVISOR WIDGET ===== -->
-<div class="teaser" id="teaser"><b>CELT Advisor:</b> Hi 👋 Not sure which programme fits you? I can help in 2 minutes.</div>
+<div class="teaser" id="teaser" role="status"><button class="teaser-x" id="teaserClose" type="button" aria-label="Dismiss greeting">✕</button><b>CELT Advisor:</b> Hello 👋 How may I assist you today? Tap here to chat.</div>
 <button class="launcher" id="launcher" aria-label="Open CELT Advisor chat">
   <img class="orb-logo" src="celt-logo.webp" width="44" height="44" alt="">
   <div><b>Ask CELT Advisor</b><small>● Online now</small></div>
@@ -868,7 +871,7 @@ window.CELT_ADVISOR_CONFIG = Object.assign({
   apiUrl: "",
   iframeUrl: new URL("embed/", window.location.href).href,
   leadWebhook: "",
-  autoOpenDelay: 6000,   // ms before the advisor pops up (0 = off)
+  autoOpenDelay: 2500,   // ms before the advisor greets the visitor (0 = off)
   whatsapp: "96560424582",
   phone: "+965 6042 4582",
   email: "info@ccc-edu.org"
@@ -1004,7 +1007,7 @@ window.CELT_ADVISOR_CONFIG = Object.assign({
     else if (prefill) send(prefill);
     if (fine) setTimeout(() => input && input.focus(), 400);
   }
-  function closeChat(){ chat.classList.remove('open'); launcher.classList.remove('hide'); }
+  function closeChat(){ chat.classList.remove('open'); launcher.classList.remove('hide'); store.set('celt_closed','1'); teaser.classList.remove('show'); }
 
   async function greet(){
     await botSay("Hi 👋 I'm the *CELT Advisor*.\nFor 18 years CELT has helped students in Kuwait get into accredited universities in the UK, Europe and online.");
@@ -1137,6 +1140,8 @@ window.CELT_ADVISOR_CONFIG = Object.assign({
   /* wiring */
   launcher.onclick = () => openChat();
   teaser.onclick = () => openChat();
+  const teaserClose = $('#teaserClose');
+  if (teaserClose) teaserClose.onclick = e => { e.stopPropagation(); teaser.classList.remove('show'); store.set('celt_closed','1'); };
   $('#chatClose').onclick = closeChat;
   $('#chatSend').onclick = () => send(input.value);
   input.addEventListener('keydown', e => { if(e.key==='Enter') send(input.value); });
@@ -1150,10 +1155,16 @@ window.CELT_ADVISOR_CONFIG = Object.assign({
   // public hook so any button / their CMS can open the advisor
   window.CELTAdvisor = { open: openChat, close: closeChat, send };
 
-  // auto pop-up: teaser first, then the advisor opens itself (once per visit)
-  if (C.autoOpenDelay && !store.get('celt_opened')){
-    setTimeout(() => { if(!chat.classList.contains('open')) teaser.classList.add('show'); }, Math.max(1500, C.autoOpenDelay-2500));
-    setTimeout(() => { if(!chat.classList.contains('open') && !store.get('celt_opened')) openChat(); }, C.autoOpenDelay);
+  // advisor greets first: after ~2.5 s the chat panel opens on desktop; on phones
+  // (where the chat is full-screen) a small greeting card appears instead.
+  // Once the visitor closes the chat or dismisses the greeting, nothing pops up again this session.
+  if (C.autoOpenDelay && !store.get('celt_opened') && !store.get('celt_closed')){
+    setTimeout(() => {
+      if (chat.classList.contains('open') || store.get('celt_opened') || store.get('celt_closed')) return;
+      const phone = matchMedia('(max-width: 860px)').matches;
+      if (phone) teaser.classList.add('show');
+      else openChat();
+    }, C.autoOpenDelay);
   }
 })();
 </script>

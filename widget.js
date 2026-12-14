@@ -6,6 +6,11 @@
  *   data-position="left"  put the bubble on the left
  *   data-label="..."      tooltip text next to the bubble
  *   data-open="true"      open the chat on page load
+ *   data-open="auto"      greet the visitor 2.5 s after landing: opens the
+ *                         chat panel on desktop; on phones shows a greeting
+ *                         bubble instead (never covers the page). Once the
+ *                         visitor closes it, it stays closed for the session.
+ *   data-delay="2500"     delay in ms before the auto greeting
  * The chat itself is the advisor at /embed/ (same engine as advisor.ccc-edu.org).
  */
 (function () {
@@ -52,6 +57,12 @@
       ".dot{position:absolute;top:2px;" + (left ? "left:2px;" : "right:2px;") + "width:13px;height:13px;border-radius:50%;background:#25d366;border:2px solid #fff}",
       ".bubble.open .dot{display:none}",
       "@media (max-width:480px){.panel{position:fixed;inset:0;width:100vw;height:100dvh;margin:0;border-radius:0}.tip{display:none}.wrap{bottom:14px}}",
+      ".greet{display:none;position:relative;max-width:280px;margin-bottom:12px;padding:12px 38px 12px 14px;border-radius:16px;background:#fff;color:#0c2340;box-shadow:0 12px 34px rgba(12,35,64,.28);border:1px solid rgba(12,35,64,.08);cursor:pointer}",
+      ".greet.show{display:block;animation:celtin .22s ease-out}",
+      ".greet .gtext b{display:block;font-size:14px;margin-bottom:3px}",
+      ".greet .gtext span{display:block;font-size:13px;color:#3d4d66}",
+      ".greet .gclose{position:absolute;top:6px;right:6px;width:26px;height:26px;border:0;border-radius:50%;background:#f1f3f7;color:#0c2340;font-size:18px;line-height:1;cursor:pointer}",
+      ".greet[dir=rtl]{padding:12px 14px 12px 38px}.greet[dir=rtl] .gclose{right:auto;left:6px}",
       "@media (prefers-reduced-motion:reduce){.panel.open{animation:none}}"
     ].join("");
 
@@ -109,22 +120,58 @@
         window.dispatchEvent(new CustomEvent(open ? "celt-advisor-opened" : "celt-advisor-closed"));
       } catch (e) {}
     }
-    bubble.addEventListener("click", function () { setOpen(!open); });
-    tip.addEventListener("click", function () { setOpen(true); });
+    bubble.addEventListener("click", function () { if (open) userClose(); else { hideGreet(); setOpen(true); } });
+    tip.addEventListener("click", function () { hideGreet(); setOpen(true); });
+
+    /* greeting card for data-open="auto" on phones */
+    var greet = document.createElement("div");
+    greet.className = "greet";
+    greet.setAttribute("role", "status");
+    var gText = document.createElement("div");
+    gText.className = "gtext";
+    var gTitle = document.createElement("b");
+    gTitle.textContent = lang === "ar" ? "مرحباً 👋 أنا مستشار CELT" : "Hello 👋 I'm the CELT Advisor";
+    var gBody = document.createElement("span");
+    gBody.textContent = lang === "ar" ? "كيف يمكنني مساعدتكم اليوم؟" : "How may I assist you today?";
+    gText.appendChild(gTitle); gText.appendChild(gBody);
+    if (lang === "ar") greet.setAttribute("dir", "rtl");
+    var gClose = document.createElement("button");
+    gClose.type = "button"; gClose.className = "gclose"; gClose.textContent = "×";
+    gClose.setAttribute("aria-label", lang === "ar" ? "إغلاق" : "Dismiss greeting");
+    greet.appendChild(gText); greet.appendChild(gClose);
+    wrap.insertBefore(greet, row);
+    function hideGreet() { greet.className = "greet"; }
+    function showGreet() { if (!open) greet.className = "greet show"; }
+    gText.addEventListener("click", function () { hideGreet(); setOpen(true); });
+    gClose.addEventListener("click", function (e) { e.stopPropagation(); rememberClosed(); hideGreet(); });
+    var KEY = "celt-advisor-widget-closed";
+    function rememberClosed() { try { sessionStorage.setItem(KEY, "1"); } catch (e) {} }
+    function wasClosed() { try { return sessionStorage.getItem(KEY) === "1"; } catch (e) { return false; } }
+    function userClose() { rememberClosed(); setOpen(false); hideGreet(); }
     window.addEventListener("message", function (event) {
       if (event.origin !== origin) return;
       var data = event.data;
-      if (data && typeof data === "object" && data.type === "celt-advisor-close") setOpen(false);
+      if (data && typeof data === "object" && data.type === "celt-advisor-close") userClose();
     });
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && open) setOpen(false);
+      if (event.key === "Escape" && open) userClose();
     });
     window.CELTAdvisor = {
       open: function () { setOpen(true); },
       close: function () { setOpen(false); },
       toggle: function () { setOpen(!open); }
     };
-    if ((script.getAttribute("data-open") || "") === "true") setOpen(true);
+    var mode = (script.getAttribute("data-open") || "").toLowerCase();
+    if (mode === "true") setOpen(true);
+    if (mode === "auto" && !wasClosed()) {
+      var delay = parseInt(script.getAttribute("data-delay") || "2500", 10);
+      if (isNaN(delay) || delay < 0) delay = 2500;
+      setTimeout(function () {
+        if (open || wasClosed()) return;
+        var phone = window.matchMedia && window.matchMedia("(max-width:480px)").matches;
+        if (phone) showGreet(); else setOpen(true);
+      }, delay);
+    }
   }
 
   if (document.body) start();
