@@ -397,6 +397,31 @@ footer.site-footer{margin-top:0;padding:0;border-top:1px solid var(--line);backg
   .ins-grid{grid-template-columns:repeat(2,1fr);gap:12px}
   .ins{padding:22px 16px}
 }
+
+/* ===== Testimonials slider (added) ===== */
+.ts{position:relative;margin-bottom:64px}
+.ts-viewport{overflow:hidden;padding:6px 2px 10px;touch-action:pan-y}
+.ts-track{display:flex;gap:20px;transition:transform .6s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.ts-card{flex:0 0 calc((100% - 40px)/3);position:relative;margin:0;padding:28px 24px 22px;border-radius:24px;background:linear-gradient(160deg,rgba(58,56,160,.40),rgba(13,11,51,.78));border:1px solid var(--line);box-shadow:0 24px 60px -30px rgba(0,0,0,.8);display:flex;flex-direction:column;gap:16px;min-height:330px}
+.ts-card::before{content:"\201C";position:absolute;top:8px;right:22px;font-family:Sora;font-size:4.2rem;line-height:1;color:var(--orange);opacity:.45}
+.ts-stars{color:var(--orange-2);letter-spacing:3px;font-size:.9rem}
+.ts-card blockquote{margin:0;color:#e3e2f7;font-size:.95rem;line-height:1.7;flex:1;white-space:pre-line;max-height:250px;overflow:auto;padding-right:4px}
+.ts-card blockquote::-webkit-scrollbar{width:5px}.ts-card blockquote::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:3px}
+.ts-card figcaption{display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);padding-top:16px}
+.ts-card figcaption img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid rgba(246,162,26,.7);box-shadow:0 0 0 4px rgba(246,162,26,.12);flex-shrink:0;background:#fff}
+.ts-card .av{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-family:Sora;font-weight:700;font-size:1.05rem;color:#1b1300;background:linear-gradient(135deg,var(--orange-2),var(--orange));border:2px solid rgba(246,162,26,.7);flex-shrink:0}
+.ts-card figcaption b{display:block;color:#fff;font-size:1rem;font-family:Sora}
+.ts-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:22px}
+.ts-btn{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(246,162,26,.45);font-size:1.4rem;cursor:pointer;transition:.2s}
+.ts-btn:hover{background:var(--orange);color:#1b1300;border-color:var(--orange)}
+.ts-dots{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:60vw}
+.ts-dots button{width:9px;height:9px;border-radius:999px;background:rgba(255,255,255,.25);border:0;padding:0;cursor:pointer;transition:.25s}
+.ts-dots button.on{width:26px;background:var(--orange)}
+@media (max-width:1100px){ .ts-card{flex-basis:calc((100% - 20px)/2)} }
+@media (max-width:640px){ .ts-track{gap:14px} .ts-card{flex-basis:100%;min-height:300px;padding:24px 20px 20px} }
+/* uniform gallery: no spans, so rows stay balanced */
+.ss-gallery{grid-auto-flow:row dense}
+.ss-card.wide,.ss-card.tall,.ss-card.big{grid-column:auto;grid-row:auto}
 </style>
 </head>
 <body>
@@ -606,27 +631,153 @@ footer.site-footer{margin-top:0;padding:0;border-top:1px solid var(--line);backg
       <p>Hear directly from our students as they share how CELT’s Study Abroad and Distance Learning Education services have transformed their academic and professional journeys. Their success stories reflect our dedication to providing quality education and personalized support at every stage.</p>
     </div>
     <div class="ss-sub rv"><h3>What our students have to say</h3></div>
-    <div class="ss-quotes">
-      <figure class="ss-quote rv">
-        <blockquote>CELT made my global academic dreams a reality! The personalized guidance and support I received not only helped me excel in my studies but also prepared me to stand out in the competitive global market. Thank you, CELT, for being the catalyst to my success!</blockquote>
-        <figcaption><span class="av">UF</span><span><b>Usama Fayyaz</b><small>Student testimonial · ccc-edu.org</small></span></figcaption>
-      </figure>
-      <figure class="ss-quote rv">
-        <blockquote>CELT is not just an educational Institute; it's a lifeline for ambitious students. The guidance I received in Kuwait was invaluable, paving the way for academic excellence and global success. Grateful for the opportunities they unlocked for me!</blockquote>
-        <figcaption><span class="av">IZ</span><span><b>Iqra Zia</b><small>Student testimonial · ccc-edu.org</small></span></figcaption>
-      </figure>
-      <figure class="ss-quote rv">
-        <blockquote>CELT is more than just consultants; they are mentors who understand the pulse of the global education scene. With their support, I gained the skills and knowledge needed to thrive on the international stage. Proud to be a CELT success story!</blockquote>
-        <figcaption><span class="av">MM</span><span><b>Muhammad Muneeb</b><small>Student testimonial · ccc-edu.org</small></span></figcaption>
-      </figure>
-      <figure class="ss-quote rv">
-        <blockquote>Choosing CELT was a game-changer for me. Their dedicated Teachers in Kuwait provided insightful advice and unwavering support, turning my educational journey into a seamless experience. I am now confidently navigating the global landscape, all thanks to CELT!</blockquote>
-        <figcaption><span class="av">FI</span><span><b>Fatima Illyas</b><small>Student testimonial · ccc-edu.org</small></span></figcaption>
-      </figure>
+<div class="ts rv" id="tsSlider" aria-roledescription="carousel" aria-label="Student testimonials">
+      <div class="ts-viewport" id="tsViewport">
+        <div class="ts-track" id="tsTrack">
+        <figure class="ts-card">
+          <div class="ts-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>CELT made my global academic dreams a reality! The personalized guidance and support I received not only helped me excel in my studies but also prepared me to stand out in the competitive global market. Thank you, CELT, for being the catalyst to my success!</blockquote>
+          <figcaption><img src="testimonials/usama-fayyaz.webp" width="58" height="58" alt="Usama Fayyaz" loading="lazy" decoding="async"><span><b>Usama Fayyaz</b></span></figcaption>
+        </figure>
+        <figure class="ts-card">
+          <div class="ts-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>CELT is not just an educational Institute; it's a lifeline for ambitious students. The guidance I received in Kuwait was invaluable, paving the way for academic excellence and global success. Grateful for the opportunities they unlocked for me!</blockquote>
+          <figcaption><img src="testimonials/iqra-zia.webp" width="58" height="58" alt="Iqra Zia" loading="lazy" decoding="async"><span><b>Iqra Zia</b></span></figcaption>
+        </figure>
+        <figure class="ts-card">
+          <div class="ts-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>CELT is more than just consultants; they are mentors who understand the pulse of the global education scene. With their support, I gained the skills and knowledge needed to thrive on the international stage. Proud to be a CELT success story!</blockquote>
+          <figcaption><img src="testimonials/muhammad-muneeb.webp" width="58" height="58" alt="Muhammad Muneeb" loading="lazy" decoding="async"><span><b>Muhammad Muneeb</b></span></figcaption>
+        </figure>
+        <figure class="ts-card">
+          <div class="ts-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>Choosing CELT was a game-changer for me. Their dedicated Teachers in Kuwait provided insightful advice and unwavering support, turning my educational journey into a seamless experience. I am now confidently navigating the global landscape, all thanks to CELT!</blockquote>
+          <figcaption><img src="testimonials/fatima-illyas.webp" width="58" height="58" alt="Fatima Illyas" loading="lazy" decoding="async"><span><b>Fatima Illyas</b></span></figcaption>
+        </figure>
+        <figure class="ts-card">
+          <div class="ts-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>I would like to express my sincere appreciation for CELT's exceptional education standards. The engaging curriculum, dedicated educators, and innovative learning approaches have truly made a positive impact on my educational journey. Thank you, CELT, for providing an environment that fosters both academic excellence and personal growth.</blockquote>
+          <figcaption><img src="testimonials/ahmed-arfan.webp" width="58" height="58" alt="Ahmed Arfan" loading="lazy" decoding="async"><span><b>Ahmed Arfan</b></span></figcaption>
+        </figure>
+        <figure class="ts-card">
+          <div class="ts-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>Having great experiences and knowledge willing to have more</blockquote>
+          <figcaption><span class="av" aria-hidden="true">AM</span><span><b>Amarha Mahmood</b></span></figcaption>
+        </figure>
+        <figure class="ts-card">
+          <div class="ts-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>I just had to share my amazing experience at CELT. Ms. Hina, the owner, is an absolute gem! She was so friendly and cooperative throughout my journey in completing my master's in English Literature. The classes provided were top-notch and really helped me excel in my studies.</blockquote>
+          <figcaption><span class="av" aria-hidden="true">AI</span><span><b>Amna Imran</b></span></figcaption>
+        </figure>
+        <figure class="ts-card">
+          <div class="ts-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>Its an institution for the betterment of your professional studies and personality development as well. The teachers and the staff is very friendly and cooperative, teachers guide you to meet the requirement of your curriculum. A better place for higher studies in Kuwait.</blockquote>
+          <figcaption><span class="av" aria-hidden="true">AJ</span><span><b>Asma Jabeen</b></span></figcaption>
+        </figure>
+        <figure class="ts-card">
+          <div class="ts-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>Exceptional teaching staff, very well educated.
+Institute's environment is up to the mark.
+Great opportunity for the overseas students. 🙂</blockquote>
+          <figcaption><span class="av" aria-hidden="true">BN</span><span><b>Burhan Naeem</b></span></figcaption>
+        </figure>
+        <figure class="ts-card">
+          <div class="ts-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>CELT institution has played and is playing an important role in the development of my education background from
+Bachelors to the countinuing journey of masters it has helped me to get along with all the qualifications and guiding me even further. It not only focus on the professional development but also on the personal and personality development of its students. The faculty members, administration and the mentor of each and every member of the institution Ms. Hina Saleem are all very cooperative and dedicated. I would highly recommend this institution for further studies.</blockquote>
+          <figcaption><img src="testimonials/hisham-mehmood.webp" width="58" height="58" alt="Hisham Mehmood" loading="lazy" decoding="async"><span><b>Hisham Mehmood</b></span></figcaption>
+        </figure>
+        <figure class="ts-card">
+          <div class="ts-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>I had a great experience studying at CELT Institution and successfully completing my MBA degree. The institution provided a well-rounded and comprehensive education that equipped me with the knowledge and skills necessary for my professional growth. The curriculum was rigorous and relevant to the business world, covering a wide range of subjects. The faculty members were highly knowledgeable and supportive, providing guidance and mentorship throughout my studies. The networking opportunities offered by CELT were also invaluable, allowing me to connect with industry professionals and fellow students. Overall, I highly recommend CELT Institution for anyone seeking a quality education and a solid foundation for their career advancement.</blockquote>
+          <figcaption><img src="testimonials/mariam-altaf.webp" width="58" height="58" alt="Mariam Altaf" loading="lazy" decoding="async"><span><b>Mariam Altaf</b></span></figcaption>
+        </figure>
+        <figure class="ts-card">
+          <div class="ts-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>It is with great pleasure that I write this testimonial for the Creators Educational Centre (CELT). I am grateful to the administration, staff and especially Ms Hina for their unwavering support and guidance throughout my academic journey. The MA (English Literature) degree I earned from Punjab University has been instrumental in shaping my career and personal growth. The faculty members are knowledgeable, experienced, and passionate about their work. I am confident that the skills I have acquired will serve me well in my future endeavors. One of the things I appreciate most about CELT is the flexibility of the programs and fee structure. I found the fees quite reasonable as compared to other Universities, as an overseas student especially its an amazing platform to upgrade your degree. I would honesty recommend CELT to everyone and a big thanks to Ms. Hina♡ and CELT for an unforgettable experience!</blockquote>
+          <figcaption><img src="testimonials/masooma.webp" width="58" height="58" alt="Masooma" loading="lazy" decoding="async"><span><b>Masooma</b></span></figcaption>
+        </figure>
+        <figure class="ts-card">
+          <div class="ts-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>It is with great pleasure that I write this testimonial for the Creators Educational Centre (CELT). I am grateful to the administration, staff and especially Ms. Hina for their unwavering support and guidance throughout my academic journey. It is with great pleasure that I write this testimonial for the Creators Educational Centre (CELT). I am grateful to the administration, staff and especially Ms. Hina for their unwavering support and guidance throughout my academic journey.</blockquote>
+          <figcaption><span class="av" aria-hidden="true">MS</span><span><b>Mahi Singh</b></span></figcaption>
+        </figure>
+        <figure class="ts-card">
+          <div class="ts-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>Best institute for overseas Pakistanis, with experienced and cooperative staff</blockquote>
+          <figcaption><span class="av" aria-hidden="true">MR</span><span><b>Manal Rashid</b></span></figcaption>
+        </figure>
+        <figure class="ts-card">
+          <div class="ts-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>Hello everyone, it's Saba. Today, I'm excited to share the story of my time at Creators Educational Center. First and foremost, I want to acknowledge Ms. Hina, our Director. Her wise leadership has been crucial in shaping my academic journey.</blockquote>
+          <figcaption><img src="testimonials/saba.webp" width="58" height="58" alt="Saba" loading="lazy" decoding="async"><span><b>Saba</b></span></figcaption>
+        </figure>
+        <figure class="ts-card">
+          <div class="ts-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>Hi ! I am Sahira here , for me Celt is one of the best training institute in Kuwait. It focuses on delivering high quality education &amp; skill development programs. The instructors possess deep knowledge and practical experience in their respective fields which helps the students to acquire latest skills that employers seek .</blockquote>
+          <figcaption><img src="testimonials/sahira.webp" width="58" height="58" alt="Sahira" loading="lazy" decoding="async"><span><b>Sahira</b></span></figcaption>
+        </figure>
+        <figure class="ts-card">
+          <div class="ts-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>The environment is quite positive and the staff as well as the teachers are very cooperative. Overseas Pakistanis who are looking to complete there bachelors should really check the place out. Highly recommend this institute.</blockquote>
+          <figcaption><span class="av" aria-hidden="true">MF</span><span><b>Mehjabeen Farooq</b></span></figcaption>
+        </figure>
+        <figure class="ts-card">
+          <div class="ts-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote>Learned a lot since I joined more than I expected to gain the knowledge of both studies and personal growth</blockquote>
+          <figcaption><span class="av" aria-hidden="true">RA</span><span><b>Rawan Arshad</b></span></figcaption>
+        </figure>
+        </div>
+      </div>
+      <div class="ts-controls">
+        <button type="button" class="ts-btn" id="tsPrev" aria-label="Previous testimonials">‹</button>
+        <div class="ts-dots" id="tsDots" role="tablist" aria-label="Testimonial pages"></div>
+        <button type="button" class="ts-btn" id="tsNext" aria-label="Next testimonials">›</button>
+      </div>
     </div>
     <div class="ss-sub rv"><h3>Moments from the CELT journey</h3></div>
     <div class="ss-gallery rv" id="ssGallery">
-      <button type="button" class="ss-card tall" data-full="gallery/story-01.webp" data-cap="Certificate of Attendance · General Health Safety and Environment Workshop, 30-03-2026" aria-label="View photo: Certificate of Attendance — General Health Safety and Environment Workshop, 30-03-2026">
+      <button type="button" class="ss-card" data-full="gallery/story-07.webp" data-cap="World Kindness Day at CELT · CELT Educational Consultancy Centre" aria-label="View photo: World Kindness Day at CELT — CELT Educational Consultancy Centre">
+        <img src="gallery/story-07-sm.webp" alt="World Kindness Day at CELT — CELT Educational Consultancy Centre" loading="lazy" decoding="async">
+        <span class="cap"><b>World Kindness Day at CELT</b><small>CELT Educational Consultancy Centre</small></span>
+      </button>
+      <button type="button" class="ss-card" data-full="gallery/story-08.webp" data-cap="CELT at HEF 2026 · Distance Learning | Study Abroad Consultants" aria-label="View photo: CELT at HEF 2026 — Distance Learning | Study Abroad Consultants">
+        <img src="gallery/story-08-sm.webp" alt="CELT at HEF 2026 — Distance Learning | Study Abroad Consultants" loading="lazy" decoding="async">
+        <span class="cap"><b>CELT at HEF 2026</b><small>Distance Learning | Study Abroad Consultants</small></span>
+      </button>
+      <button type="button" class="ss-card" data-full="gallery/story-09.webp" data-cap="CELT at HEF 2026 · Distance Learning | Study Abroad Consultants" aria-label="View photo: CELT at HEF 2026 — Distance Learning | Study Abroad Consultants">
+        <img src="gallery/story-09-sm.webp" alt="CELT at HEF 2026 — Distance Learning | Study Abroad Consultants" loading="lazy" decoding="async">
+        <span class="cap"><b>CELT at HEF 2026</b><small>Distance Learning | Study Abroad Consultants</small></span>
+      </button>
+      <button type="button" class="ss-card" data-full="gallery/story-10.webp" data-cap="HEF 2026 · Schiller International University, Spain &amp; Germany" aria-label="View photo: HEF 2026 — Schiller International University, Spain and Germany">
+        <img src="gallery/story-10-sm.webp" alt="HEF 2026 — Schiller International University, Spain and Germany" loading="lazy" decoding="async">
+        <span class="cap"><b>HEF 2026</b><small>Schiller International University, Spain &amp; Germany</small></span>
+      </button>
+      <button type="button" class="ss-card" data-full="gallery/story-11.webp" data-cap="DES Pune University at HEF 2026 · Pune" aria-label="View photo: DES Pune University at HEF 2026 — Pune">
+        <img src="gallery/story-11-sm.webp" alt="DES Pune University at HEF 2026 — Pune" loading="lazy" decoding="async">
+        <span class="cap"><b>DES Pune University at HEF 2026</b><small>Pune</small></span>
+      </button>
+      <button type="button" class="ss-card" data-full="gallery/story-12.webp" data-cap="Education fair counselling · GEDU Global Education" aria-label="View photo: Education fair counselling — GEDU Global Education">
+        <img src="gallery/story-12-sm.webp" alt="Education fair counselling — GEDU Global Education" loading="lazy" decoding="async">
+        <span class="cap"><b>Education fair counselling</b><small>GEDU Global Education</small></span>
+      </button>
+      <button type="button" class="ss-card" data-full="gallery/story-13.webp" data-cap="Education fair counselling · International University, Spain &amp; Germany" aria-label="View photo: Education fair counselling — International University, Spain and Germany">
+        <img src="gallery/story-13-sm.webp" alt="Education fair counselling — International University, Spain and Germany" loading="lazy" decoding="async">
+        <span class="cap"><b>Education fair counselling</b><small>International University, Spain &amp; Germany</small></span>
+      </button>
+      <button type="button" class="ss-card" data-full="gallery/story-14.webp" data-cap="HEF 2026 · International University, Spain &amp; Germany" aria-label="View photo: HEF 2026 — International University, Spain and Germany">
+        <img src="gallery/story-14-sm.webp" alt="HEF 2026 — International University, Spain and Germany" loading="lazy" decoding="async">
+        <span class="cap"><b>HEF 2026</b><small>International University, Spain &amp; Germany</small></span>
+      </button>
+      <button type="button" class="ss-card" data-full="gallery/story-05.webp" data-cap="CELT Educational Consultancy Centre · Distance Learning | Study Abroad Consultants" aria-label="View photo: CELT Educational Consultancy Centre — Distance Learning | Study Abroad Consultants">
+        <img src="gallery/story-05-sm.webp" alt="CELT Educational Consultancy Centre — Distance Learning | Study Abroad Consultants" loading="lazy" decoding="async">
+        <span class="cap"><b>CELT Educational Consultancy Centre</b><small>Distance Learning | Study Abroad Consultants</small></span>
+      </button>
+      <button type="button" class="ss-card" data-full="gallery/story-06.webp" data-cap="CELT Educational Consultancy Centre · Distance Learning | Study Abroad Consultants" aria-label="View photo: CELT Educational Consultancy Centre — Distance Learning | Study Abroad Consultants">
+        <img src="gallery/story-06-sm.webp" alt="CELT Educational Consultancy Centre — Distance Learning | Study Abroad Consultants" loading="lazy" decoding="async">
+        <span class="cap"><b>CELT Educational Consultancy Centre</b><small>Distance Learning | Study Abroad Consultants</small></span>
+      </button>
+      <button type="button" class="ss-card" data-full="gallery/story-01.webp" data-cap="Certificate of Attendance · General Health Safety and Environment Workshop, 30-03-2026" aria-label="View photo: Certificate of Attendance — General Health Safety and Environment Workshop, 30-03-2026">
         <img src="gallery/story-01-sm.webp" alt="Certificate of Attendance — General Health Safety and Environment Workshop, 30-03-2026" loading="lazy" decoding="async">
         <span class="cap"><b>Certificate of Attendance</b><small>General Health Safety and Environment Workshop, 30-03-2026</small></span>
       </button>
@@ -641,46 +792,6 @@ footer.site-footer{margin-top:0;padding:0;border-top:1px solid var(--line);backg
       <button type="button" class="ss-card" data-full="gallery/story-04.webp" data-cap="Certificate of Attendance · General Health Safety and Environment Workshop, 30-03-2026" aria-label="View photo: Certificate of Attendance — General Health Safety and Environment Workshop, 30-03-2026">
         <img src="gallery/story-04-sm.webp" alt="Certificate of Attendance — General Health Safety and Environment Workshop, 30-03-2026" loading="lazy" decoding="async">
         <span class="cap"><b>Certificate of Attendance</b><small>General Health Safety and Environment Workshop, 30-03-2026</small></span>
-      </button>
-      <button type="button" class="ss-card" data-full="gallery/story-05.webp" data-cap="CELT Educational Consultancy Centre · Distance Learning | Study Abroad Consultants" aria-label="View photo: CELT Educational Consultancy Centre — Distance Learning | Study Abroad Consultants">
-        <img src="gallery/story-05-sm.webp" alt="CELT Educational Consultancy Centre — Distance Learning | Study Abroad Consultants" loading="lazy" decoding="async">
-        <span class="cap"><b>CELT Educational Consultancy Centre</b><small>Distance Learning | Study Abroad Consultants</small></span>
-      </button>
-      <button type="button" class="ss-card" data-full="gallery/story-06.webp" data-cap="CELT Educational Consultancy Centre · Distance Learning | Study Abroad Consultants" aria-label="View photo: CELT Educational Consultancy Centre — Distance Learning | Study Abroad Consultants">
-        <img src="gallery/story-06-sm.webp" alt="CELT Educational Consultancy Centre — Distance Learning | Study Abroad Consultants" loading="lazy" decoding="async">
-        <span class="cap"><b>CELT Educational Consultancy Centre</b><small>Distance Learning | Study Abroad Consultants</small></span>
-      </button>
-      <button type="button" class="ss-card big" data-full="gallery/story-07.webp" data-cap="World Kindness Day at CELT · CELT Educational Consultancy Centre" aria-label="View photo: World Kindness Day at CELT — CELT Educational Consultancy Centre">
-        <img src="gallery/story-07-sm.webp" alt="World Kindness Day at CELT — CELT Educational Consultancy Centre" loading="lazy" decoding="async">
-        <span class="cap"><b>World Kindness Day at CELT</b><small>CELT Educational Consultancy Centre</small></span>
-      </button>
-      <button type="button" class="ss-card tall" data-full="gallery/story-08.webp" data-cap="CELT at HEF 2026 · Distance Learning | Study Abroad Consultants" aria-label="View photo: CELT at HEF 2026 — Distance Learning | Study Abroad Consultants">
-        <img src="gallery/story-08-sm.webp" alt="CELT at HEF 2026 — Distance Learning | Study Abroad Consultants" loading="lazy" decoding="async">
-        <span class="cap"><b>CELT at HEF 2026</b><small>Distance Learning | Study Abroad Consultants</small></span>
-      </button>
-      <button type="button" class="ss-card tall" data-full="gallery/story-09.webp" data-cap="CELT at HEF 2026 · Distance Learning | Study Abroad Consultants" aria-label="View photo: CELT at HEF 2026 — Distance Learning | Study Abroad Consultants">
-        <img src="gallery/story-09-sm.webp" alt="CELT at HEF 2026 — Distance Learning | Study Abroad Consultants" loading="lazy" decoding="async">
-        <span class="cap"><b>CELT at HEF 2026</b><small>Distance Learning | Study Abroad Consultants</small></span>
-      </button>
-      <button type="button" class="ss-card tall" data-full="gallery/story-10.webp" data-cap="HEF 2026 · Schiller International University, Spain &amp; Germany" aria-label="View photo: HEF 2026 — Schiller International University, Spain and Germany">
-        <img src="gallery/story-10-sm.webp" alt="HEF 2026 — Schiller International University, Spain and Germany" loading="lazy" decoding="async">
-        <span class="cap"><b>HEF 2026</b><small>Schiller International University, Spain &amp; Germany</small></span>
-      </button>
-      <button type="button" class="ss-card tall" data-full="gallery/story-11.webp" data-cap="DES Pune University at HEF 2026 · Pune" aria-label="View photo: DES Pune University at HEF 2026 — Pune">
-        <img src="gallery/story-11-sm.webp" alt="DES Pune University at HEF 2026 — Pune" loading="lazy" decoding="async">
-        <span class="cap"><b>DES Pune University at HEF 2026</b><small>Pune</small></span>
-      </button>
-      <button type="button" class="ss-card tall" data-full="gallery/story-12.webp" data-cap="Education fair counselling · GEDU Global Education" aria-label="View photo: Education fair counselling — GEDU Global Education">
-        <img src="gallery/story-12-sm.webp" alt="Education fair counselling — GEDU Global Education" loading="lazy" decoding="async">
-        <span class="cap"><b>Education fair counselling</b><small>GEDU Global Education</small></span>
-      </button>
-      <button type="button" class="ss-card tall" data-full="gallery/story-13.webp" data-cap="Education fair counselling · International University, Spain &amp; Germany" aria-label="View photo: Education fair counselling — International University, Spain and Germany">
-        <img src="gallery/story-13-sm.webp" alt="Education fair counselling — International University, Spain and Germany" loading="lazy" decoding="async">
-        <span class="cap"><b>Education fair counselling</b><small>International University, Spain &amp; Germany</small></span>
-      </button>
-      <button type="button" class="ss-card tall" data-full="gallery/story-14.webp" data-cap="HEF 2026 · International University, Spain &amp; Germany" aria-label="View photo: HEF 2026 — International University, Spain and Germany">
-        <img src="gallery/story-14-sm.webp" alt="HEF 2026 — International University, Spain and Germany" loading="lazy" decoding="async">
-        <span class="cap"><b>HEF 2026</b><small>International University, Spain &amp; Germany</small></span>
       </button>
     </div>
     <p class="ss-note">Tap any photo to view it larger. Captions use only the wording visible in each photo.</p>
@@ -1496,6 +1607,64 @@ if (renderer) {
     if (e.key === 'ArrowLeft') show(idx-1);
     if (e.key === 'ArrowRight') show(idx+1);
   });
+})();
+</script>
+
+<script>
+(() => {
+  const root = document.getElementById('tsSlider');
+  if (!root) return;
+  const vp = document.getElementById('tsViewport'), track = document.getElementById('tsTrack');
+  const cards = Array.from(track.children), dots = document.getElementById('tsDots');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let page = 0, timer = null, startX = null, startY = null, dragging = false;
+  const perView = () => innerWidth <= 640 ? 1 : innerWidth <= 1100 ? 2 : 3;
+  const pages = () => Math.max(1, Math.ceil(cards.length / perView()));
+  const step = () => { const gap = parseFloat(getComputedStyle(track).gap) || 0; return cards[0].getBoundingClientRect().width + gap; };
+  function renderDots(){
+    dots.innerHTML = '';
+    for (let i = 0; i < pages(); i++){
+      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Go to testimonials page ' + (i+1));
+      b.onclick = () => { go(i); restart(); }; dots.appendChild(b);
+    }
+  }
+  function go(i, animate = true){
+    const n = pages(); page = ((i % n) + n) % n;
+    const pv = perView();
+    let first = page * pv;
+    if (first + pv > cards.length) first = Math.max(0, cards.length - pv);
+    track.style.transition = animate ? '' : 'none';
+    track.style.transform = `translateX(-${first * step()}px)`;
+    Array.from(dots.children).forEach((d, k) => d.classList.toggle('on', k === page));
+  }
+  function start(){ if (reduce || timer) return; timer = setInterval(() => go(page + 1), 5500); }
+  function stop(){ if (timer) { clearInterval(timer); timer = null; } }
+  function restart(){ stop(); start(); }
+  document.getElementById('tsPrev').onclick = () => { go(page - 1); restart(); };
+  document.getElementById('tsNext').onclick = () => { go(page + 1); restart(); };
+  root.addEventListener('mouseenter', stop); root.addEventListener('mouseleave', start);
+  root.addEventListener('focusin', stop); root.addEventListener('focusout', start);
+  vp.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') return; startX = e.clientX; startY = e.clientY; dragging = true; stop(); });
+  vp.addEventListener('pointerup', e => {
+    if (e.pointerType === 'touch' || !dragging) return; dragging = false;
+    const dx = e.clientX - startX, dy = e.clientY - startY;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(page + (dx < 0 ? 1 : -1));
+    start();
+  });
+  vp.addEventListener('pointercancel', e => { if (e.pointerType === 'touch') return; dragging = false; start(); });
+  // Touch swipe (mobile browsers cancel pointer events once a gesture starts, so track touches directly)
+  let tX = null, tY = null;
+  vp.addEventListener('touchstart', e => { const t = e.changedTouches[0]; tX = t.clientX; tY = t.clientY; stop(); }, {passive:true});
+  vp.addEventListener('touchend', e => {
+    if (tX === null) return;
+    const t = e.changedTouches[0], dx = t.clientX - tX, dy = t.clientY - tY; tX = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(page + (dx < 0 ? 1 : -1));
+    start();
+  }, {passive:true});
+  vp.addEventListener('touchcancel', () => { tX = null; start(); }, {passive:true});
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { renderDots(); go(Math.min(page, pages()-1), false); }, 120); });
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  renderDots(); go(0, false); start();
 })();
 </script>
 </body>
